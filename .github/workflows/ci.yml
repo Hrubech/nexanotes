@@ -62,7 +62,6 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
-          trivyignores: .trivyignore
 
   image-scan:
     needs: build-test
@@ -78,4 +77,3 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
-          trivyignores: .trivyignore
