@@ -7,6 +7,9 @@ RUN /venv/bin/pip install --no-cache-dir -r requirements.txt
 
 # Étape 2 : image d'exécution minimale, sans outils de build
 FROM python:3.12-slim
+# Correctifs de sécurité Debian pas encore intégrés à l'image de base
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 WORKDIR /app
 COPY --from=build /venv /venv
